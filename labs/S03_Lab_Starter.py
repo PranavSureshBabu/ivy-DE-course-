@@ -82,7 +82,7 @@ display(by_store.groupBy(spark_partition_id().alias("partition")).count())
 # MAGIC
 # MAGIC Stage boundaries: Spark groups work into stages separated by a shuffle.
 # MAGIC
-# MAGIC Why the shuffle matters: To group by city, Spark has to redistribute rows across partitions so all rows for the same city sit together—just like how by_store is split across partitions 0–3 above.
+# MAGIC Why the shuffle matters: To group by city, Spark has to redistribute rows across partitions so all rows for the same city sit together just like how by_store is split across partitions 0–3 above.
 # MAGIC
 # MAGIC Network cost: The rows crossing the shuffle (moving between partitions/workers) are what make shuffles expensive compared to narrow operations like reading or filtering.
 
